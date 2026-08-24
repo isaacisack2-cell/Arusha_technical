@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>telcom</title>
+    <link rel="stylesheet" href="voucher.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/boxicons.min.css">
+</head>
+<body>
+    <h1 class="text-info text-center">WELCOME TO TELCOM <i class="bx bx-phone" id="phone_icon"></i></h1>
+    <p class="text-warning text-center">enter a new voucher to save to databases</p>
+
+    <div class="row justify-content-center">
+        <div class="card col-md-6">
+    <form action="voucher.php" method="post" class="card card-body bg-seconary">
+        <div class="mb-3">
+            <label>pin ya vocha</label>
+            <input type="text" name="pin" class="form-control" placeholder="enter PIN here..." required>
+            </div>
+            <div class="mb-3">
+            <label>Amount</label>
+            <input type="number" name="amount" class="form-control" placeholder="enter amount....." required>
+            </div>
+            <button type="submit" name="submit" class="btn btn-outline-primary w-100 rounded-pill">save to database</button>
+    </form>
+        </div>
+        </div>
+</body>
+</html>

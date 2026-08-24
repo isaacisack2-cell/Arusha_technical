@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>update-user-info</title>
+    <style>
+        body{
+            height: 100vh;
+            display: grid;
+            align-items: center;
+            justify-content: center;
+            background-color: black;
+            color: white;
+        }
+
+        fieldset{
+            margin-top: -250px;
+            width: 400px;
+            height: 200px;
+            padding: 20px;
+            box-shadow: 0 0 20px;
+            }
+
+            button{
+                border-radius: 20px;
+                width: 80px;
+                color:white;
+                background-color: blue;
+                border: 0ch;
+                height: 30px;
+                margin-right: 50px;
+            }
+            button:hover{
+                transition: all 0.4s ease;
+                box-shadow: 0 0 40px white;
+                transform: rotateZ(15deg);
+            }
+
+            input{
+                left: 20%;
+                border-radius: 12px 1px ;
+                width: 400px;
+                height: 30px;
+                border: none;
+                padding: 4px 10px;
+                background-color: #f0f8ffea;
+                box-shadow: inset 2px 2px 8px black;
+                outline: none;
+                font-size: 16px;
+                transition: all 0.5s ease-in-out;
+            }
+            input:focus{
+                box-shadow: inset 0px 0px 0px white;
+            }
+
+            h1{
+                background: linear-gradient(to right,red 0%,red 30%,green);
+                font-size: 3.6rem;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                animation: blinck 20s linear infinite;
+            }@keyframes blinck{
+                0%{opacity: 1;transform: scale(1);}
+                50%{opacity: 0.3;transform: scale(0.5);}
+                75%{opacity: 1;transform: scale(1.09);}
+                100%{opacity: 0.3;transform: scale(0.8);}
+            }
+
+            #back{
+                color:black;
+                background-color: goldenrod;
+                width: 40px;
+                height: 40px;
+                box-shadow: 2px 4px 40px goldenrod;
+                margin-top: 40px;
+            }
+
+    </style>
+    <h1>UPDATE INFO </h1>
+</head>
+<body>
+    <form action="update.php" method="post">
+        <fieldset>
+            <legend>enter user details</legend>
+            <label for="bima">BIMA:</label><input type="number" name="bima" id="bima" required placeholder="enter user insurance">
+            <br><br>
+            <label for="name">NAME:</label><input type="text" name="name" id="name" required placeholder="enter user name">
+            <br><br>
+            <button type="submit" name="update">UPDATE</button>
+            <button type="submit" name="delete">DELETE</button>
+        </fieldset>
+        <button type="button" onclick="window.location.href='wagonjwa.php';" id="back">GO BACK</button>
+    </form>
+    
+</body>
+</html>

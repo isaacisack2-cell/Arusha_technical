@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login page</title>
+    <style>
+        body{
+            background: linear-gradient(-45deg,red,blue,green,yellow);
+            padding: 50px;
+            }
+
+            .card{
+                position: relative;
+                left: 200px;
+                width: 500px;
+                height: 400px;
+                display: flex;
+                background: darkblue;
+                box-shadow: 0 0 20px white;
+                perspective: 1000px;
+                border:0px solid darkcyan;
+                border-radius: 20px;
+                transition: transform 2s;
+                transform-style: preserve-3d;
+                backface-visibility: hidden;
+            }
+
+            .card-front,.card-back{
+                position: absolute;
+                margin: 10px;
+                width: 100%;
+                height: 100%;
+                backface-visibility: hidden;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .card-back{
+                transform: rotateY(180deg);
+                padding: 10px;
+            }
+
+            .card.flip{
+                transform: rotateY(180deg);
+            }
+
+            body>h1{
+                display: flex;
+                position: relative;
+                text-align: center;
+                left: 250px;
+                background: radial-gradient(circle,red,blue,green,yellow,black);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-size: 400% 400%;
+                animation: cheza 20s ease infinite;
+                transition: all 1s ease-in;
+                font-size: 3rem;
+                font-weight: bold;
+                -webkit-box-reflect: 10px below black;
+            }@keyframes cheza{
+                0%{background-position: 0% 50%;}
+                25%{background-position: 60% 90%;}
+                50%{background-position: 100% 0%;}
+                75%{background-position: 0% 0%;}
+                100%{background-position: 100% 100%;}
+            }
+    </style>
+</head>
+<body>
+    <h1>WELCOME TO GROUP TWO</h1>
+
+    <div class="form">
+       
+            <div class="card" id="kadi">
+                <div class="card-front">
+                    <h1>login your info</h1>
+                <form action="" method="post">
+                    <label for="user_name">user name:</label>
+                    <input type="text" name="user_name" placeholder="enter your user name" id="user_name" required>
+                    <br><br>
+                    <label for="password">password</label>
+                    <input type="number" name="adno" placeholder="enter your admission number.." id="password">
+                    <br><br>
+                    <button type="submit" name="submit">LOG IN</button>
+                    <p>don't have an account <button onclick="zungusha()">sign-in</button></p>
+                    </form>
+                </div>
+                <div class="card-back">
+                    <h1>sign in</h1>
+                <form action="" method="post" onsubmit="return kagua()">
+                    <label for="first_name">FIRST NAME:</label>
+                    <input type="text" name="first_name" placeholder="enter your first name..." id="first_name" required>
+                    <br><br>
+                    <label for="last_name">LAST NAME:</label>
+                    <input type="text" name="last_name" value="optional" id="last_name">
+                    <br><br>
+                    <label for="adno">ADMISSION NUMBER:</label>
+                    <input type="number" name="adno" id="adno" placeholder="enter your valid admission number" required>
+                    <div id="error1"></div>
+                    <br><br>
+                    <label for="age">AGE:</label>
+                    <input type="number" name="age" id="age" placeholder="eg 20" required><br>
+                    <span id="age_error"></span>
+                    <br><br>
+                    <button type="submit" name="submit">SIGN IN</button>
+                    <p>already have an account <button onclick="zungusha()">log in</button></p>
+                    </form>
+                </div>
+            </div>
+    </div>
+
+    <button ondblclick="window.location.href='group.html';">double click to back home</button>
+    <script>
+        function zungusha(){
+            const kadi = document.getElementById('kadi');
+            kadi.classList.toggle('flip');
+        }
+
+        function kagua(){
+            const adno_error = document.getElementById('error1');
+            const adno = document.getElementById('adno').value;
+            const name = document.getElementById('first_name').value;
+            const age = document.getElementById('age').value;
+            const age_error = document.getElementById('age_error');
+
+            if(adno.length<9){
+                adno_error.innerText=`sorry ${name} please enter a valid addmission number`;
+                adno_error.style.color="red";
+                adno_error.style.fontSize="20px";
+                return false;
+            }
+
+            if(age.length>=3){
+                age_error.innerHTML=`hey ${name} that's not a human enter valid age`;
+                age_error.style.color="red";
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>

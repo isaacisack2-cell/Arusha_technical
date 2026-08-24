@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tanzania-food-reserve</title>
+    <style>
+        body{
+            background: radial-gradient(circle at bottom left,grey,black);
+            height: 100vh;
+            font-size: 30px;
+        }
+
+        .navigation>ul{
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .navigation{
+            background: linear-gradient(to right,rgba(255, 0, 0, 0.445),rgba(0, 128, 0, 0.466),rgba(0, 0, 255, 0.192));
+            height: 90px;
+            padding: 20px;
+        }
+
+        .navigation>ul>li>a{
+            color: aqua;
+            text-decoration: wavy;
+            margin-left: 20px;
+        }
+
+        .navigation>ul>li{
+            list-style: none;
+        }
+
+        h1{
+            background: linear-gradient(45deg,yellow,cyan,green);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 500% 500%;
+            animation: change 10s linear infinite;
+            position: relative;
+            left: 200px;
+        }@keyframes change{
+            0%{background-position: 0% 0%;}
+            25%{background-position: 25% 0%;}
+            50%{background-position: 100% 0%;}
+            75%{background-position: 100% 50%;}
+            100%{background-position: 50% 50%;}
+        }
+
+        span{
+            color: red;
+            font-weight: bold;
+        }
+
+        #contents{
+            display: flex;
+            width: auto;
+            height: min-content;
+        }
+
+        img{
+            width: 400px;
+            height: 450px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <!--navigation bar-->
+    <div id="navigation" class="navigation">
+        <ul>
+            <li><a href="#navigation">home</a></li>
+            <li><a href="">about us</a></li>
+            <li><a href="">loans</a></li>
+            <li><a href="">contact us</a></li>
+            <li><a href="">sign in</a></li>
+        </ul>
+    </div>
+
+    <!--home page contents-->
+    <h1>TANZANIA FOOD RESERVE</h1>
+    <div id="contents">
+        <p>this is food reserve organisation that was first introduced by <span>MWL JULIUS KAMBARAE NYERERE</span> during 1946 after the end of WWI <br>because of hunger that was reported so <span style="color: aliceblue;">MWL JULIUS AMBARAGE NYERERE</span> decided to introduce an organisation that was responsible for storing and conserving food and taking actions to those who can't use food in good manner</p>
+        <img src="c:\users\RUKN AL BAB\desktop\my_coding\pictures\ict.jpg" alt="administration block">
+    </div>
+</body>
+</html>

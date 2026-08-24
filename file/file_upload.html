@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>file uploading</title>
+</head>
+<body>
+    <h1>UPLOAD YOUR FILES NOW</h1>
+    <form action="file_upload.php" method="post" enctype="multipart/form-data">
+        <fieldset>
+            <legend>select file to upload</legend>
+            <label for="name">NAME</label><br><input type="text" name="name" id="name" required placeholder="enter your user name">
+            <br><br>
+            <label for="password">PASSWORD</label><br><input type="password" name="password" id="password" required placeholder="set your password">
+            <br><br><label for="level">LEVEL</label><br>
+            <select name="level" id="level">
+                <option disabled selected>-- select level --</option>
+                <option value="4">level 4</option>
+                <option value="6">level 6</option>
+                <option value="7-1">level 7-1</option>
+                <option value="7-2">level 7-2</option>
+                <option value="8">level 8</option>
+            </select>
+            <br><br>
+            <label for="myfile">UPLOAD FILE</label><br>
+            <input type="file" name="myfile" id="myfile" required>
+            <br><br>
+            <button type="submit" name="register">REGISTER NOW</button>
+        </fieldset>
+    </form>
+    <h4><a href="view_uploaded_file.php">view uploads</h1><a></h4>
+</body>
+</html>

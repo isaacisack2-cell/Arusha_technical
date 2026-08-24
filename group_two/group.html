@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: radial-gradient(circle at top left,gray,black);
+            height: 100%;
+            color:white;
+            padding: 30px;
+        }
+
+        #navigator>ul{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        h1{
+            font-weight: bold;
+            font-size: 3rem;
+            background: linear-gradient(to right,green,red,yellow);
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            background-size: 400% 400%;
+            animation: tembea 20s ease infinite;
+        }
+        @keyframes tembea {
+            0%{background-position: 0% 50%;}
+            50%{background-position: 100% 50%;}
+            100%{background-position: 0% 50%;}
+        }
+
+        h5{
+            position: relative;
+            right: 10px;
+            top: 50%;
+            left: 30%;
+            color: rgba(255, 0, 0, 0.493);
+        }
+
+        #headers{
+            background-color: blue;
+            padding: 20px;
+            display: flex;
+            margin-bottom: -19px;
+            border-radius: 20px 20px 0px 0px ;
+        }
+
+        #navigator{
+            background-color: yellow;
+            border-radius: 0px 0px 20px 20px;
+            position: sticky;
+            top: 0;
+        }
+
+        span{
+            font-size: 40px;
+            list-style: none;
+            margin: 20px;
+        }
+
+        .intro{
+            display: flex;
+            width: 700px;
+            height: 400px;
+            font-size: 25px;
+            background: linear-gradient(45deg,white,black,aqua,orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .list{
+            display: flex;
+        }
+
+        .languages{
+            color: red;
+            margin-right: 90px;
+            font-weight: 900;
+            font-size: 25px;
+        }
+
+        .jobs{
+            color: yellowgreen;
+            font-size: 29px;
+            margin-left: 30px;
+
+        }
+
+        .contents{
+            background: radial-gradient(circle,red 0%,red 25%,blue 25%,blue 50%,green 50%,green 75%,yellow 75%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contents>p{
+            font-size: 40px;
+        }
+
+        ul>span>li>a:hover{
+            color: white;
+            background-color: blue;
+            box-shadow: 20px;
+            transform: translateY(8px);
+            transition: all 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body><div id="headers">
+    <h1>ATC GROUP TWO CS & IT</h1>
+    <h5>coding without delaying</h5>
+</div>
+
+    <div id="navigator">
+        <ul>
+            <span><li><a href="group.html">home</a></li></span>
+            <span><li><a href="about.html">about-group</a></li></span>
+             <span><li><a href="login.html">log-in</a></li></span>
+             <span><li><a href="signin.html">sign-in</a></li></span>
+        </ul>
+    </div>
+
+    <div class="intro">
+    <p>This is ARUSHA TECHNICAL COLLEGE that offers various coursed and to produce professional people for the future of the countrybr
+        one of the most valuable course offered is BACHELOR IN INFORMATION TECHNOLOGY together with COMPUTER SCIENCE students who suffer for becoming system admins and proffesionals than expectations <br>THIS IS GROUP NUMBER TWO THAT GOT A GOAT IN SYSTEM CONTROLS 
+    </p>
+    <img src="atc.jpg" alt="ict block">
+    </div>
+
+    <div class="contents">
+        <p>untill now in ower goup we already cover alot of programming languages that we all master and that's what makes us real programmers that's because we can do alot of jobs now yhe followings are proggraming languages that we already done in this semister one <div class="list"><div class="languages">
+            <ul>
+                <li>PYTHON</li>
+                <li>C</li>
+                <li>C++</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JAVASCRIPT</li>
+                <li>MYSQL</li>
+                <li>BOOTSTRAP</li>
+                <li>ARDUINO</li>
+            </ul>
+        </div><div class="jobs">
+            <ul>
+                <li>WEB DEVELOPMENT</li>
+                <li>SYSTEM ADMIN</li>
+                <li>PROGAMMER</li>
+            </ul>
+        </div></div></p>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>street.org</title>
+    <style>
+        body{
+            background: radial-gradient(circle at bottom left,gray,black);
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+            background-clip: screen;
+            background-repeat: no-repeat;
+            height: 100vh;
+            color: aliceblue;
+        }
+
+        fieldset{
+            width: 50%;
+            display: block;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            border: 2px solid yellow;
+            border-radius: 10px 20px 30px;
+            background-color: rgba(255, 255, 255, 0.226);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px yellow;
+            animation: changer 20s linear infinite;
+        }
+          @keyframes changer {
+            0%{box-shadow: 0 0 40px red; border: 2px solid red;}
+            25%{box-shadow: 0 0 40px yellow; border: 2px solid yellow;}
+            50%{box-shadow: 0 0 40px green; border: 2px solid green;}
+            75%{box-shadow: 0 0 40px cyan; border: 2px solid cyan;}
+            100%{box-shadow: 0 0 40px white; border: 2px solid white;}
+        }
+
+        input{
+            border: 1px solid white;
+            margin: 10px;
+            position: relative;
+            right: -20px;
+            border-radius: 7px;
+            background-color: aqua;
+            color: red;
+            height: 25px;
+            width: fit-content;
+        }
+
+        legend{
+            color: red;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 1px 5px;
+        }
+
+        button{
+            color: white;
+            background-color: blue;
+            border-radius: 20px;
+            width: 400px;
+            height: 40px;
+        }
+
+        button:hover{
+            box-shadow: 0 0 30px blue;
+            transition: all 1s ease;
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body>
+    <h1>SIGN YOUR <br> BASEMENT</h1>
+    <form action="street.php" method="post">
+        <fieldset>
+            <legend>
+                house info
+            </legend>
+            <label for="">your name</label><input type="text" name="your_name" placeholder="enter your name......"><br>
+            <label for="">house number</label><input type="number" name="number" placeholder="e.g 234000"><br>
+            <label for="">house area</label><input type="number" name="area" placeholder='enter area in metre square'><br>
+            <label for="">land lord</label><input type="text" name="owner" placeholder="enter name of owner here ....">
+            <button type="submit" name="submit">SIGN UP</button>
+        </fieldset>
+    </form>
+</body>
+</html>
