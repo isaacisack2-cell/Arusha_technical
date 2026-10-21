@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isaac Developer &amp; Ethical Hacker</title>
+<meta name="description" content="Portfolio ya Isaac — IT student, developer na aspiring ethical hacker.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NOISE / SCANLINE OVERLAY ===== -->
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <a href="#home" class="nav__brand">isaac<span class="dot">.</span>dev</a>
+  <nav class="nav__links">
+    <a href="#about">whoami</a>
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">connect</a>
+  </nav>
+  <button class="nav__toggle" id="navToggle" aria-label="open menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ===== HERO / TERMINAL ===== -->
+<section class="hero" id="home">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="eyebrow">// status: online</p>
+    <h1 class="hero__title">
+      Isaac Isack<span class="cursor-blink">_</span>
+    </h1>
+    <p class="hero__subtitle">Full-stack Web Developer · Aspiring Ethical Hacker · Proggramer · IT
+    </p>
+    <p class="hero__lead">I like to make systems that solve problems in the community and simplify most of work that people can consume more time by builing automative scripts for specific tasks independent to a type of the device</p>
+    <div class="hero__cta">
+      <a href="#projects" class="btn btn--primary">View Projects</a>
+      <a href="#contact" class="btn btn--ghost">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="terminal" id="terminal">
+    <div class="terminal__bar">
+      <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+      <span class="terminal__title">isaac@labtop: ~</span>
+    </div>
+    <div class="terminal__body" id="terminalBody">
+      <p><span class="prompt">isaac@labtop</span>:<span class="path">~</span>$ <span id="typeLine"></span><span class="cursor-blink">_</span></p>
+      <div id="terminalOutput"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="section__head">
+    <span class="tag">01 · whoami</span>
+    <h2>Who is Isaac?</h2>
+  </div>
+  <div class="about__grid">
+    <p class="about__text">
+      I'M <strong>Isaac Isack</strong> University IT Student From <strong>ATC</strong>, Who knows and likes to dive deep into modern technologies and systems profesionaly to understand, solve and manage them. Coding becomes his local language everyday, And ethical hacking help me to understand more deeply how to secure systems from attackers. My local lab is my playground for testing systems and websites, to break, and repairing.
+    </p>
+    <ul class="about__facts">
+      <li><span>Education</span>ATC — IT Program</li>
+      <li><span>Focus</span>Web Dev &amp; Ethical Hacking</li>
+      <li><span>Lab</span>Pentesting Home Lab</li>
+      <li><span>Languages</span>HTML, CSS, JavaScript, PHP, <br>Python, SQL, C, C++, JAVA</li>
+      <li><span>Others</span>Adobe Photoshop,<br> Adobe Illustrator, <br>Microsoft Office(word, <br>excell, powerpoint, <br>access)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section class="section section--alt" id="skills">
+  <div class="section__head">
+    <span class="tag">02 · scan --skills</span>
+    <h2>Skills Scan</h2>
+  </div>
+  <div class="skills__grid">
+
+    <div class="skill-card">
+      <h3>Frontend</h3>
+      <div class="bar"><span data-level="90"></span></div>
+      <p class="skill-list">HTML5 · CSS3 · JavaScript</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Backend</h3>
+      <div class="bar"><span data-level="70"></span></div>
+      <p class="skill-list">PHP · MySQL · REST APIs</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Security Lab</h3>
+      <div class="bar"><span data-level="60"></span></div>
+      <p class="skill-list">Kali Linux · Nmap · Burp Suite · Wireshark</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Tools &amp; Workflow</h3>
+      <div class="bar"><span data-level="80"></span></div>
+      <p class="skill-list">Git/GitHub · VS Code · Linux CLI</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="section" id="projects">
+  <div class="section__head">
+    <span class="tag">03 · ls ./projects</span>
+    <h2>My Projects</h2>
+  </div>
+  <div class="projects__grid">
+
+    <article class="project-card">
+      <div class="project-card__top">
+        <span class="project-card__index">/01</span>
+        <span class="project-card__status">stable</span>
+      </div>
+      <h3>Live-Stock Selling</h3>
+      <p>THis project help people to search and puchase various animals then want to keep, Using a responsive website. Mostly php dominated the whole project.</p>
+      <div class="project-card__tags"><span>HTML</span><span>CSS</span><span>JS</span><span>PHP</span></div>
+      <div class="project-card__links">
+        <a href="#">Live Demo →</a>
+        <a href="https://github.com/isaacisack2-cell/livestock-selling-php" target="_blank">Source Code →</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-card__top">
+        <span class="project-card__index">/02</span>
+        <span class="project-card__status">progressing</span>
+      </div>
+      <h3>ARUSHA TECHNICAL COLLEGE</h3>
+      <p>Usung PHP + MySQL To build sample of Arusha Techical College system for academic servises where student can access there results and asking for permissions remotely. This save time and ensure correct maintainance on Academic matters</p>
+      <div class="project-card__tags"><span>PHP</span><span>MySQL</span><span>Bootstrap</span></div>
+      <div class="project-card__links">
+        <a href="#">Live Demo →</a>
+        <a href="https://github.com/isaacisack2-cell/Arusha_technical" target="_blank">Source Code →</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-card__top">
+        <span class="project-card__index">/03</span>
+        <span class="project-card__status">stable</span>
+      </div>
+      <h3>Arusha Weather</h3>
+      <p>Weather condition of Arusha is so unpredictable. So this little system helps you to know and get weather condition once your in Arusha</p>
+      <div class="project-card__tags"><span>JavaScript</span><span>API</span><span>Html & css</span></div>
+      <div class="project-card__links">
+        <a href="#">View →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section section--alt" id="contact">
+  <div class="section__head">
+    <span class="tag">04 · connect()</span>
+    <h2>Let's Communicate</h2>
+  </div>
+
+  <div class="contact__grid">
+    <div class="contact__info">
+      <p>Do you have project, internship, or want to code and know cybersecurity? Write your message to me below</p>
+      <div class="contact__socials">
+        <a href="https://github.com/isaacisack2-cell/" target="_blank">GitHub</a>
+        <a href="https://linkedIn.com" target="_blank">LinkedIn</a>
+        <a href="mailto:isaacisack2@gmail.com">Email</a>
+      </div>
+    </div>
+
+    <form class="contact__form" id="contactForm" action="contact.php" method="POST">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Jina lako">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="jina@mfano.com">
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="Andika ujumbe wako..."></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Send Message</button>
+      <p class="form__status" id="formStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> Isaac — Built with HTML, CSS, JS &amp; PHP.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

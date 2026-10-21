@@ -14,12 +14,12 @@ class bankAccount{
 }
 
 class agents extends bankAccount{
-    public function changePin($new){        //using pritected pin in child class
+    public function changePin($new){        //using protected pin in child class
     echo "your bank account has changed from {$this->pin} to {$new}<br>";
     $this->pin = $new;
     }
 }
- 
+
 $bank1 = new bankAccount();
 $bank1->angaliaTaarifa();
 $bank1->jina();

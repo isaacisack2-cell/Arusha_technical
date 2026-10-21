@@ -1,0 +1,107 @@
+:root{
+    --cyan:#00ffcc;
+    --bg:#111;
+    --transparent:rgba(5,5,5,0.5);
+    --navy:rgb(203, 203, 121);
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg);
+}
+
+.container{
+    width: 80%;
+    height: 65%;
+    border: 1px solid var(--cyan);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    color: var(--cyan);
+    font-family: monospace;
+    background-color: var(--transparent);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.container > h2 {
+    font-size: 35px;
+    margin: 20px 10px 30px;
+}
+
+.container > form {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    display: grid;
+    gap: 20px;
+}
+
+.container form .input-group{
+    display: flex;
+    position: relative;
+}
+
+.container form .input-group input{
+    width: 90%;
+    height: 35px;
+    border:1px solid var(--cyan);
+    border-radius: 10px;
+    font-size: 16px;
+    padding: 3px 6px;
+    color: var(--cyan);
+    background: transparent;
+    position: absolute;
+    transition: all 0.5s ease;
+}
+
+.container > form > .input-group > input:hover{
+    box-shadow: 0 0 18px var(--cyan);
+    border-radius: 0;
+}
+
+.input-group label{
+    position: absolute;
+    font-size: 19px;
+    left: 18px;
+    top: 10%;
+    color: var(--cyan);
+    transition: all 0.4s ease;
+    font-weight: bold;
+}
+
+.input-group:hover label,
+.input-group input:not(:placeholder-shown)+label,
+.input-group input:focus+label{
+    font-size: 16px;
+    color: var(--navy);
+    top: -16px;
+}
+
+.container > form > button {
+    border: 1px solid var(--cyan);
+    width: 90%;
+    height: 40px;
+    background-color: transparent;
+    color: var(--cyan);
+    font-weight: bold;
+    transition: all 0.5s ease;
+}
+
+.container > form > button:hover {
+    background-color: var(--cyan);
+    color: var(--bg);
+    transform: translateY(-5px);
+    box-shadow: 0 0 10px var(--cyan);
+}

@@ -1,2 +1,0 @@
-this is my comment
-wow i can write comment on text area field sets of HTML and yet still PHP can take them and store in a text file "comment.text"

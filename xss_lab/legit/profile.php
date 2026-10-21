@@ -2,10 +2,11 @@
 if(isset($_GET["submit"])){
     $name = $_GET['name'];
     $password = $_GET['password'];
+    $search = $_GET['search'];
 
     setcookie("username",$name,time() + 3600,"/");
     setcookie("password",$password,time() + 3600,"/");
-    echo "hello ".$name." we are searching for: ".$_GET["search"]." wait a minute";
+    echo "hello ".$name." we are searching for: ".$search." wait a minute";
 }
 
 ?>

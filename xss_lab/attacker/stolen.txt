@@ -5,4 +5,3 @@
 [2026-May-Tue 12:07:00] | IP:127.0.0.1 | COOKIE:username=isaac; password=isaacisack 
 [2026-May-Tue 12:07:47] | IP:127.0.0.1 | COOKIE:username=isaac; password=isaacisack 
 [2026-Jul-Mon 19:43:33] | IP:::1 | COOKIE:"username=isaac 
-

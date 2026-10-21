@@ -1,7 +1,7 @@
 <?php
 if(isset($_POST['submit'])){
     $message = htmlspecialchars($_POST['comment']);
-    file_put_contents("comment.txt",$message,FILE_APPEND);
+    file_put_contents("comment.txt",$message."\n",FILE_APPEND);
 
 
     $file_name = $_FILES["myfile"]['name'];
