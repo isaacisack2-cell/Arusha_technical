@@ -2,7 +2,8 @@
 session_start();
 require 'config/db.php';
 
-// Kama tayari ameingia, mpeleke moja kwa moja dashboard
+
+// redirect to dashboard
 if (isset($_SESSION['user_id'])) {
     header("Location: dashboard.php");
     exit;
@@ -22,25 +23,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $selected_interests = $_POST['interests'] ?? [];
 
         if ($full_name === '' || $reg_number === '' || $password_raw === '' || $program === '' || empty($selected_interests)) {
-            $error = "Tafadhali jaza taarifa zote na uchague angalau course/interest moja.";
+            $error = "Please fill out all the fields first.";
         } else {
-            // Safisha na unganisha interests kuwa string mfano: "Programming,Networking,Systems"
             $clean_interests = array_map(function($item) {
                 return trim($item);
             }, $selected_interests);
             $interests_str = implode(',', $clean_interests);
 
-            // Hakiki kama reg_number tayari ipo
+            // check for reg num
             $checkStmt = $pdo->prepare("SELECT id FROM users WHERE reg_number = ?");
             $checkStmt->execute([$reg_number]);
 
             if ($checkStmt->fetch()) {
-                $error = "Registration number '$reg_number' tayari imesajiliwa. Tumia Sign In.";
+                $error = "Registration number '$reg_number' Already available. Sign In.";
             } else {
                 $password_hash = password_hash($password_raw, PASSWORD_DEFAULT);
                 $insertStmt = $pdo->prepare("INSERT INTO users (full_name, reg_number, password, program, interests) VALUES (?, ?, ?, ?, ?)");
                 $insertStmt->execute([$full_name, $reg_number, $password_hash, $program, $interests_str]);
-                $success = "Akaunti imefunguliwa kikamilifu! Sasa unaweza ku-Sign In.";
+                $success = "Account registered successfully. Sign In";
             }
         }
     } elseif ($mode === 'login') {
@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $password_raw = $_POST['password'] ?? '';
 
         if ($reg_number === '' || $password_raw === '') {
-            $error = "Weka Registration Number na Password yako.";
+            $error = "Registration Number and Password must be provided";
         } else {
             $stmt = $pdo->prepare("SELECT id, full_name, reg_number, password, program, interests FROM users WHERE reg_number = ?");
             $stmt->execute([$reg_number]);
@@ -65,12 +65,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header("Location: dashboard.php");
                 exit;
             } else {
-                $error = "Registration Number au Password si sahihi mwanangu.";
+                $error = "Invalid Registration Number or Password";
             }
         }
     }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -161,32 +162,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="hidden" name="mode" value="login">
             <div class="form-group">
                 <label>Registration Number</label>
-                <input type="text" name="reg_number" class="form-control" placeholder="Mfano: ATC/ICT/2026/001" required>
+                <input type="text" name="reg_number" class="form-control" placeholder="Example: ATC/ICT/2026/001" required>
             </div>
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" name="password" class="form-control" placeholder="Weka password yako" required>
+                <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
             </div>
-            <button type="submit" class="btn btn-primary">Ingia Kwenye Mfumo 🚀</button>
+            <button type="submit" class="btn btn-primary">Sign In into the System</button>
         </form>
 
         <!-- SIGN UP FORM -->
         <form method="POST" id="registerForm" style="display: none;">
             <input type="hidden" name="mode" value="register">
             <div class="form-group">
-                <label>Jina Kamili (Full Name)</label>
-                <input type="text" name="full_name" class="form-control" placeholder="Mfano: Isaac Isack" required>
+                <label>Full Name</label>
+                <input type="text" name="full_name" class="form-control" placeholder="Example: Isaac Isack" required>
             </div>
             <div class="form-group">
                 <label>Registration Number</label>
-                <input type="text" name="reg_number" class="form-control" placeholder="Mfano: ATC/ICT/2026/001" required>
+                <input type="text" name="reg_number" class="form-control" placeholder="Example: ATC/ICT/2026/001" required>
             </div>
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" name="password" class="form-control" placeholder="Tengeneza password imara" required>
+                <input type="password" name="password" class="form-control" placeholder="Create Strong Password" required>
             </div>
             <div class="form-group">
-                <label>Program Yako</label>
+                <label>Your Program</label>
                 <select name="program" id="programSelect" class="form-control" onchange="updateInterestOptions()" required>
                     <option value="ICT">Information Technology (ICT)</option>
                     <option value="Civil">Civil Engineering</option>
@@ -195,12 +196,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </select>
             </div>
             <div class="form-group">
-                <label>Chagua Courses / Interests Zako (Mfumo utapendekeza vitabu hivi)</label>
+                <label>Choose Your Courses / Interests</label>
                 <div class="checkbox-group" id="interestsContainer">
-                    <!-- Hujazwa na JS kulingana na program iliyochaguliwa -->
+                    <!-- JS will fullfill depending on course -->
                 </div>
             </div>
-            <button type="submit" class="btn btn-primary">Fungua Akaunti ✅</button>
+            <button type="submit" class="btn btn-primary">Create Account✅</button>
         </form>
     </div>
 
@@ -254,7 +255,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             });
         }
 
-        // Hakikisha form sahihi inawaka ikiwa kuna ujumbe wa usajili au kosa la register
+        // switching form according to success or error message
         <?php if ($success !== '' || (isset($_POST['mode']) && $_POST['mode'] === 'register' && $error !== '')): ?>
             switchAuth('<?= $success !== '' ? 'login' : 'register' ?>');
         <?php endif; ?>

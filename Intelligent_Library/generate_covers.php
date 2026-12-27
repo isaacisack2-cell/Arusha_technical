@@ -65,13 +65,13 @@ foreach ($books as $book) {
 
     $targetPath = $uploadDir . '/' . $fileName;
 
-    // 1. Kama picha tayari ipo na ni halali, ruka (usifute wala kuibadilisha)
+    // 1. skip if picture is valid and exists
     if (hasValidExistingImage($targetPath)) {
         $skippedExisting++;
         continue;
     }
 
-    // 2. Kama picha haipo au imeharibika, chora cover mpya kwa GD
+    // 2. if there is no any picture, draw new cover with GD
     $width = 600;
     $height = 800;
 

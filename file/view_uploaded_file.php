@@ -43,7 +43,8 @@ $result = $sql->fetchAll();
                     <?php else: ?>
                         <div style='font-size:14rem;'>📄</div>;
                     <?php endif; ?>
-                    <a href="<?= $file_path; ?>">download file / view file</a>
+                    <a href="<?= $file_path; ?>" download data="download a file ">download file</a>
+                    <a href="<?= $file_path; ?>" target="_blank">view file</a>
                 </td>
                 <td>
                     <a href="delete_uploaded_file.php?id=<?= $row['id']; ?>"><button type="button" id="delete" onclick="return confirm('are you sure want to delete this file');">DELETE</button></a>
